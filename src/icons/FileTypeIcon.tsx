@@ -16,6 +16,7 @@ import { ImageIcon } from "./ImageIcon";
 import { PdfIcon } from "./PdfIcon";
 import { HtmlIcon } from "./HtmlIcon";
 import { ZipIcon } from "./ZipIcon";
+import { CadIcon } from "./CadIcon";
 
 /** 파일 종류별 아이콘 요소(size = px). */
 export function getFileTypeIcon(fileType: ViewerFileType | string, size = 22): ReactElement {
@@ -42,6 +43,8 @@ export function getFileTypeIcon(fileType: ViewerFileType | string, size = 22): R
             return <AudioFileIcon sx={{ ...sx, color: "#FF7043" }} />;
         case "office":
             return <DescriptionIcon sx={{ ...sx, color: "#FFA726" }} />;
+        case "cad":
+            return <CadIcon width={px} height={px} />;
         default:
             return <InsertDriveFileIcon sx={{ ...sx, color: "#78909C" }} />;
     }
@@ -60,5 +63,6 @@ const ARCHIVE_EXTENSIONS = new Set(["zip", "rar", "7z", "gz", "tgz", "tar", "bz2
 export function FileTypeIcon({ fileName, mime, size = 22 }: FileTypeIconProps) {
     const ext = fileName.includes(".") ? fileName.slice(fileName.lastIndexOf(".") + 1).toLowerCase() : "";
     if (ARCHIVE_EXTENSIONS.has(ext)) return getFileTypeIcon("archive", size);
+    if (ext === "dxf") return <CadIcon ext="dxf" width={`${size}px`} height={`${size}px`} />;
     return getFileTypeIcon(resolveFileType(fileName, mime ?? ""), size);
 }

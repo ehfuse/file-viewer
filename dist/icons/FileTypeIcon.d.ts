@@ -12,4 +12,4 @@ export interface FileTypeIconProps {
     size?: number;
 }
 /** 파일명/MIME 으로 종류를 정해 아이콘을 그린다(압축 파일은 뷰어 타입이 없어 확장자로 따로 본다). */
-export declare function FileTypeIcon({ fileName, mime, size }: FileTypeIconProps): ReactElement<unknown, string | import("react").JSXElementConstructor<any>>;
+export declare function FileTypeIcon({ fileName, mime, size }: FileTypeIconProps): import("react").JSX.Element;

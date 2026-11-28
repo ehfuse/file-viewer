@@ -51,7 +51,6 @@ import DescriptionIcon from "@mui/icons-material/Description";
 import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 import CodeIcon from "@mui/icons-material/Code";
 import TableViewIcon from "@mui/icons-material/TableView";
-import ArchitectureIcon from "@mui/icons-material/Architecture";
 import { Document, Page, pdfjs } from "react-pdf";
 import Editor from "@monaco-editor/react";
 import Spreadsheet from "react-spreadsheet";
@@ -66,6 +65,7 @@ import { convertBlobToPng } from "./utils/image";
 import { useIsMobile } from "./hooks/useIsMobile";
 import { ImageIcon } from "./icons/ImageIcon";
 import { PdfIcon } from "./icons/PdfIcon";
+import { CadIcon } from "./icons/CadIcon";
 
 // PDF.js 자산 로컬 호스팅 기본 경로. 소비 프로젝트가 scripts/setup-pdfjs.mjs 로 정적 폴더에 채운다.
 // CDN 고정 버전을 쓰면 pdfjs-dist 업그레이드 시 API/Worker 버전이 어긋나 PDF 로드가 실패한다.
@@ -95,7 +95,7 @@ const PDF_OVERSCROLL_MIN_VISIBLE = 80;
 const IMAGE_MIN_VISIBLE_PX = 80;
 
 // 파일 타입별 아이콘 반환
-const getFileIcon = (fileType: string) => {
+const getFileIcon = (fileType: string, fileName = "") => {
     switch (fileType) {
         case "image":
             return <ImageIcon />;
@@ -116,7 +116,7 @@ const getFileIcon = (fileType: string) => {
         case "office":
             return <DescriptionIcon sx={{ mr: 1, color: "#FFA726" }} />; // 골드색
         case "cad":
-            return <ArchitectureIcon sx={{ mr: 1, color: "#26A69A" }} />; // 청록색
+            return <CadIcon ext={/\.dxf$/i.test(fileName) ? "dxf" : "dwg"} />;
         default:
             return <InsertDriveFileIcon sx={{ mr: 1, color: "#78909C" }} />; // 회색
     }
@@ -3083,7 +3083,7 @@ export const FileViewer: React.FC<FileViewerProps> = ({
                                 fontSize: "1rem",
                             }}
                         >
-                            {getFileIcon(fileType)}
+                            {getFileIcon(fileType, file.name)}
                             {file.name}
                         </Box>
                     )}

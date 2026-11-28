@@ -64,12 +64,13 @@ interface FileViewerProps {
     swipe?: boolean; // 좌우로 밀어 넘기기(터치, 기본 true) — 사진 등은 파일, PDF 는 쪽(끝 쪽에서 파일)
     chrome?: "bar" | "floating"; // 머리줄 꼴 — bar(기본) · floating(머리줄 없이 ← · n/m · 좌우 화살표만)
     convertOffice?: (blob: Blob, file: ViewerFile) => Promise<Blob>; // doc·docx·ppt·pptx·hwp·hwpx → PDF 변환기 (주면 그 문서도 PDF 로 미리보기)
+    renderCad?: (props: { blob: Blob; file: ViewerFile; height: string }) => React.ReactNode; // 도면(dwg · dxf) 칸(0.2.46) — 패키지는 원본을 받아 본문 자리만 내준다, 그리기(three.js 등)는 소비처
 }
 
 // 헬퍼
 function getFileType(fileName: string): ViewerFileType;
 function resolveFileType(fileName: string, mime: string): ViewerFileType;
-function isFileViewerPreviewable(fileName: string, includeOffice?: boolean): boolean;
+function isFileViewerPreviewable(fileName: string, includeOffice?: boolean, includeCad?: boolean): boolean;
 function ensureFileExtension(rawName: string, mimeType: string): string;
 function getEditorLanguage(fileName: string): string;
 function saveBlobAsFile(blob: Blob, filename: string): void;

@@ -1,3 +1,4 @@
+import type React from "react";
 import type { ViewerToolbar, ViewerVariant } from "./toolbar";
 import type { ViewerLabels } from "../i18n/messages";
 // 뷰어가 표시할 파일 정보 (name 필수, 데이터 소스는 blob/url/loadFile 중 하나)
@@ -22,6 +23,7 @@ export interface FileViewerProps {
     initialIndex?: number; // files 사용 시 처음 보여줄 파일 순번(기본 0)
     loadFile?: (file: ViewerFile) => Promise<Blob>; // 커스텀 blob 로더 (blob/url 이 없는 파일용 — 인증 다운로더 등)
     convertOffice?: (blob: Blob, file: ViewerFile) => Promise<Blob>; // 오피스·한글 문서(doc·docx·ppt·pptx·hwp·hwpx)를 PDF 로 바꿔 주는 함수 — 주면 그 문서도 미리보기한다
+    renderCad?: (props: ViewerCadRenderProps) => React.ReactNode; // 도면(dwg · dxf)을 그리는 칸(0.2.46) — 주면 도면도 미리보기한다. 도면 그리기(three.js 등)는 무거워 패키지에 넣지 않고 소비처가 그린다
     onDownload?: (file: ViewerFile) => void | Promise<void>; // 다운로드 동작 대체 (기본: 로드된 blob 을 앵커로 저장)
     onShare?: (file: ViewerFile) => void | Promise<void>; // 공유 동작 대체 (기본: 기기 공유 창 — Web Share API 로 파일을 싣는다. 못 쓰는 환경이면 버튼을 숨긴다)
     pdfAssetBase?: string; // pdfjs 자산(worker/cmaps/폰트/wasm) 정적 경로 (기본 "/pdfjs" — setup-pdfjs 스크립트 참고)
@@ -32,6 +34,13 @@ export interface FileViewerProps {
     toolbar?: ViewerToolbar; // 단추를 하나씩 켜고 끈다(구성보다 앞선다) — 예: { rotate: false, share: false }
     swipe?: boolean; // 좌우로 밀어 넘기기(터치, 기본 true) — 사진 · 그 밖은 다음 · 이전 파일, PDF 는 다음 · 이전 쪽(끝 쪽에서 더 밀면 파일). 확대 중 · 두 손가락은 넘기지 않는다
     chrome?: "bar" | "floating"; // 머리줄 꼴 — "bar"(기본, 회색 머리줄) · "floating"(머리줄 없이 뒤로 · n/m · 좌우 화살표만 본문 위에 띄운다. 사진 갤러리용)
+}
+
+// 도면 칸에 넘기는 값(0.2.46) — 받은 원본 그대로와 본문 높이
+export interface ViewerCadRenderProps {
+    blob: Blob; // 받은 파일 원본(dwg 면 소비처가 dxf 로 바꿔 그린다)
+    file: ViewerFile;
+    height: string; // 본문 높이(CSS 값) — 칸이 이만큼 채운다
 }
 
 // 뷰어가 판별하는 파일 타입
@@ -45,4 +54,5 @@ export type ViewerFileType =
     | "video"
     | "audio"
     | "office"
+    | "cad"
     | "unsupported";

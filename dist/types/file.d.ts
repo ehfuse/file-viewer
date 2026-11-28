@@ -1,3 +1,4 @@
+import type React from "react";
 import type { ViewerToolbar, ViewerVariant } from "./toolbar";
 import type { ViewerLabels } from "../i18n/messages";
 export interface ViewerFile {
@@ -19,6 +20,7 @@ export interface FileViewerProps {
     initialIndex?: number;
     loadFile?: (file: ViewerFile) => Promise<Blob>;
     convertOffice?: (blob: Blob, file: ViewerFile) => Promise<Blob>;
+    renderCad?: (props: ViewerCadRenderProps) => React.ReactNode;
     onDownload?: (file: ViewerFile) => void | Promise<void>;
     onShare?: (file: ViewerFile) => void | Promise<void>;
     pdfAssetBase?: string;
@@ -30,4 +32,9 @@ export interface FileViewerProps {
     swipe?: boolean;
     chrome?: "bar" | "floating";
 }
-export type ViewerFileType = "image" | "pdf" | "text" | "code" | "html" | "spreadsheet" | "video" | "audio" | "office" | "unsupported";
+export interface ViewerCadRenderProps {
+    blob: Blob;
+    file: ViewerFile;
+    height: string;
+}
+export type ViewerFileType = "image" | "pdf" | "text" | "code" | "html" | "spreadsheet" | "video" | "audio" | "office" | "cad" | "unsupported";

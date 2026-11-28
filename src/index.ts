@@ -1,5 +1,5 @@
 export { FileViewer, default as FileViewerDefault } from "./FileViewer";
-export type { ViewerFile, FileViewerProps, ViewerFileType } from "./types";
+export type { ViewerFile, FileViewerProps, ViewerFileType, ViewerCadRenderProps } from "./types";
 export {
     getFileType,
     getFileTypeFromMime,

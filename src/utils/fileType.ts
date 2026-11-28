@@ -57,6 +57,8 @@ export const getFileType = (fileName: string): ViewerFileType => {
         return "audio";
     } else if (["doc", "docx", "ppt", "pptx", "hwp", "hwpx"].includes(extension)) {
         return "office";
+    } else if (["dwg", "dxf"].includes(extension)) {
+        return "cad";
     } else {
         return "unsupported";
     }
@@ -106,9 +108,10 @@ const FILE_VIEWER_RENDERABLE_TYPES = new Set<ViewerFileType>([
 
 // 파일명이 FileViewer 인앱 미리보기(엑셀 시트 전환 포함) 대상인지 판별한다
 // includeOffice — 소비처가 convertOffice(문서 → PDF)를 넘기는 앱이면 true 로 불러 오피스·한글 문서도 대상에 넣는다
-export const isFileViewerPreviewable = (fileName: string, includeOffice = false): boolean => {
+// includeCad — 소비처가 renderCad(도면 칸)를 넘기는 앱이면 true 로 불러 도면(dwg · dxf)도 대상에 넣는다(0.2.46)
+export const isFileViewerPreviewable = (fileName: string, includeOffice = false, includeCad = false): boolean => {
     const type = getFileType(fileName);
-    return FILE_VIEWER_RENDERABLE_TYPES.has(type) || (includeOffice && type === "office");
+    return FILE_VIEWER_RENDERABLE_TYPES.has(type) || (includeOffice && type === "office") || (includeCad && type === "cad");
 };
 
 // MIME 타입 → 대표 확장자. 확장자 필드가 없거나 원본명이 빠질 때 확장자 보완용

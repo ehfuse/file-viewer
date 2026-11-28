@@ -51,6 +51,7 @@ import DescriptionIcon from "@mui/icons-material/Description";
 import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 import CodeIcon from "@mui/icons-material/Code";
 import TableViewIcon from "@mui/icons-material/TableView";
+import ArchitectureIcon from "@mui/icons-material/Architecture";
 import { Document, Page, pdfjs } from "react-pdf";
 import Editor from "@monaco-editor/react";
 import Spreadsheet from "react-spreadsheet";
@@ -114,6 +115,8 @@ const getFileIcon = (fileType: string) => {
             return <AudioFileIcon sx={{ mr: 1, color: "#FF7043" }} />; // 주황색
         case "office":
             return <DescriptionIcon sx={{ mr: 1, color: "#FFA726" }} />; // 골드색
+        case "cad":
+            return <ArchitectureIcon sx={{ mr: 1, color: "#26A69A" }} />; // 청록색
         default:
             return <InsertDriveFileIcon sx={{ mr: 1, color: "#78909C" }} />; // 회색
     }
@@ -181,6 +184,7 @@ export const FileViewer: React.FC<FileViewerProps> = ({
     onShare,
     pdfAssetBase = DEFAULT_PDFJS_ASSET_BASE,
     convertOffice,
+    renderCad,
     locale,
     labels,
     pageNavPosition = "toolbar",
@@ -241,6 +245,7 @@ export const FileViewer: React.FC<FileViewerProps> = ({
     const [spreadsheetData, setSpreadsheetData] = useState<any[][]>([]); // 스프레드시트 데이터
     // 서식을 살린 엑셀(.xlsx) 표 — exceljs 로 읽힌 때만(0.2.38). 없으면 위 spreadsheetData(값만)로 그린다.
     const [styledBook, setStyledBook] = useState<StyledWorkbook | null>(null);
+    const [cadBlob, setCadBlob] = useState<Blob | null>(null); // 도면 원본(renderCad 칸에 넘긴다, 0.2.46)
     const [worksheetNames, setWorksheetNames] = useState<string[]>([]); // 워크시트 이름 목록
     const [selectedWorksheet, setSelectedWorksheet] = useState<string>(""); // 선택된 워크시트
     const [workbookData, setWorkbookData] = useState<any>(null); // 전체 워크북 데이터
@@ -328,6 +333,10 @@ export const FileViewer: React.FC<FileViewerProps> = ({
         // 확장자가 없거나 알 수 없는 경우 blob MIME 으로 타입을 폴백 판별한다.
         setDetectedMime(blob.type || "");
         const fileType = resolveFileType(fileName, blob.type || "");
+        if (fileType === "cad") {
+            setCadBlob(blob); // 도면은 소비처 칸(renderCad)이 원본으로 그린다(0.2.46)
+            return;
+        }
         if (fileType === "text" || fileType === "code") {
             const text = await blob.text();
             setTextContent(text);
@@ -729,6 +738,7 @@ export const FileViewer: React.FC<FileViewerProps> = ({
         setHtmlContent(""); // HTML 내용 초기화
         setSpreadsheetData([]); // 스프레드시트 데이터 초기화
         setStyledBook(null);
+        setCadBlob(null);
 
         // PDF 는 주소를 PDF 처리기에 바로 넘긴다(0.2.44) — 크롬처럼 필요한 부분만(Range) 받아 첫 쪽을 먼저 그린다.
         // 전에는 파일을 끝까지 다 받은 뒤에 열어, 쪽이 많은(큰) 파일일수록 첫 쪽이 늦었다. 받기 · 인쇄는 그때 따로 받는다(loadedBlobRef 없음).
@@ -2768,6 +2778,12 @@ export const FileViewer: React.FC<FileViewerProps> = ({
                     </Box>
                 );
 
+            case "cad":
+                // 도면은 소비처 칸이 그린다 — 칸을 안 준 앱은 아래 "미리보기 없음" 으로 떨어진다(0.2.46).
+                if (renderCad) {
+                    return cadBlob ? <Box sx={{ width: "100%", height: bodyHeight, backgroundColor: "#000" }}>{renderCad({ blob: cadBlob, file, height: bodyHeight })}</Box> : null;
+                }
+            // falls through
             default:
                 return (
                     <Box
@@ -2791,7 +2807,7 @@ export const FileViewer: React.FC<FileViewerProps> = ({
     // 검은 바탕에서 보는 종류(사진·PDF·영상·소리)는 내용 영역 자체를 처음부터 검게 둔다(0.2.14).
     // 내용은 파일을 다 받은 뒤에야 그려지는데, 그 전에는 영역이 비어 창의 흰 바탕이 드러났다 — 열 때마다 흰 화면이 번쩍이고,
     // 창이 흐려지며 뜨고 닫히는 동안 뒤 화면(썸네일 목록)이 그 위로 비쳐 보였다. 닫히는 동안에는 파일이 이미 비워져 있어 마지막 값을 쓴다.
-    if (file) lastDarkRef.current = ["image", "pdf", "video", "audio"].includes(resolveFileType(file.name || "", detectedMime));
+    if (file) lastDarkRef.current = ["image", "pdf", "video", "audio", "cad"].includes(resolveFileType(file.name || "", detectedMime));
     const darkContent = lastDarkRef.current;
 
     // PDF 페이지 이동 ‹ n › — 기본은 머리줄, pageNavPosition="below" 면 머리줄 아래 줄로 내린다(0.2.25).

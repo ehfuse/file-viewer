@@ -1,6 +1,6 @@
 import type React from "react";
-import type { ViewerToolbar, ViewerVariant } from "./toolbar";
-import type { ViewerLabels } from "../i18n/messages";
+import type { ViewerToolbar, ViewerVariant } from "./toolbar.js";
+import type { ViewerLabels } from "../i18n/messages.js";
 // 뷰어가 표시할 파일 정보 (name 필수, 데이터 소스는 blob/url/loadFile 중 하나)
 export interface ViewerFile {
     name: string; // 파일명 (확장자로 미리보기 타입을 판별)

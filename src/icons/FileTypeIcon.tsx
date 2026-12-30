@@ -10,13 +10,13 @@ import DescriptionIcon from "@mui/icons-material/Description";
 import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 import CodeIcon from "@mui/icons-material/Code";
 import TableViewIcon from "@mui/icons-material/TableView";
-import type { ViewerFileType } from "../types";
-import { resolveFileType } from "../utils/fileType";
-import { ImageIcon } from "./ImageIcon";
-import { PdfIcon } from "./PdfIcon";
-import { HtmlIcon } from "./HtmlIcon";
-import { ZipIcon } from "./ZipIcon";
-import { CadIcon } from "./CadIcon";
+import type { ViewerFileType } from "../types/index.js";
+import { resolveFileType } from "../utils/fileType.js";
+import { ImageIcon } from "./ImageIcon.js";
+import { PdfIcon } from "./PdfIcon.js";
+import { HtmlIcon } from "./HtmlIcon.js";
+import { ZipIcon } from "./ZipIcon.js";
+import { CadIcon } from "./CadIcon.js";
 
 /** 파일 종류별 아이콘 요소(size = px). */
 export function getFileTypeIcon(fileType: ViewerFileType | string, size = 22): ReactElement {

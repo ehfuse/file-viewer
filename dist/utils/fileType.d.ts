@@ -1,4 +1,4 @@
-import type { ViewerFileType } from "../types/file";
+import type { ViewerFileType } from "../types/file.js";
 export declare const getFileType: (fileName: string) => ViewerFileType;
 export declare const getFileTypeFromMime: (mime: string) => ViewerFileType;
 export declare const resolveFileType: (fileName: string, mime: string) => ViewerFileType;

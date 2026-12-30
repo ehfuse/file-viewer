@@ -1,6 +1,6 @@
-export { ImageIcon } from "./ImageIcon";
-export { PdfIcon } from "./PdfIcon";
-export { HtmlIcon } from "./HtmlIcon";
-export { ZipIcon } from "./ZipIcon";
-export { CadIcon } from "./CadIcon";
-export { FileTypeIcon, getFileTypeIcon, type FileTypeIconProps } from "./FileTypeIcon";
+export { ImageIcon } from "./ImageIcon.js";
+export { PdfIcon } from "./PdfIcon.js";
+export { HtmlIcon } from "./HtmlIcon.js";
+export { ZipIcon } from "./ZipIcon.js";
+export { CadIcon } from "./CadIcon.js";
+export { FileTypeIcon, getFileTypeIcon, type FileTypeIconProps } from "./FileTypeIcon.js";

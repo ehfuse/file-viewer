@@ -3,7 +3,7 @@
  * 다른 패키지(메일 첨부 등)가 같은 아이콘을 쓰도록 `@ehfuse/file-viewer/icons` 로 내보낸다.
  */
 import type { ReactElement } from "react";
-import type { ViewerFileType } from "../types";
+import type { ViewerFileType } from "../types/index.js";
 /** 파일 종류별 아이콘 요소(size = px). */
 export declare function getFileTypeIcon(fileType: ViewerFileType | string, size?: number): ReactElement;
 export interface FileTypeIconProps {

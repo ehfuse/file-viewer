@@ -1,4 +1,4 @@
-import type { ViewerFileType } from "../types/file";
+import type { ViewerFileType } from "../types/file.js";
 
 // 파일 확장자로 뷰어 파일 타입을 판별한다
 export const getFileType = (fileName: string): ViewerFileType => {

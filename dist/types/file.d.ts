@@ -1,6 +1,6 @@
 import type React from "react";
-import type { ViewerToolbar, ViewerVariant } from "./toolbar";
-import type { ViewerLabels } from "../i18n/messages";
+import type { ViewerToolbar, ViewerVariant } from "./toolbar.js";
+import type { ViewerLabels } from "../i18n/messages.js";
 export interface ViewerFile {
     name: string;
     url?: string;

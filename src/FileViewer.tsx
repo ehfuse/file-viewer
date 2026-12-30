@@ -9,8 +9,8 @@
  */
 
 import React, { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef } from "react";
-import { resolveViewerLabels } from "./i18n/messages";
-import { resolveToolbar } from "./types/toolbar";
+import { resolveViewerLabels } from "./i18n/messages.js";
+import { resolveToolbar } from "./types/toolbar.js";
 import {
     Dialog,
     Slide,
@@ -55,17 +55,17 @@ import { Document, Page, pdfjs } from "react-pdf";
 import Editor from "@monaco-editor/react";
 import Spreadsheet from "react-spreadsheet";
 import * as XLSX from "xlsx";
-import { readStyledWorkbook, type StyledWorkbook } from "./utils/excelStyledHtml";
+import { readStyledWorkbook, type StyledWorkbook } from "./utils/excelStyledHtml.js";
 import { LoadingProgress } from "@ehfuse/mui-fadeout-loading-progress";
 
-import type { ViewerFile, FileViewerProps } from "./types/file";
-import { resolveFileType as resolveFileTypeByName, getEditorLanguage, getFileType } from "./utils/fileType";
-import { saveBlobAsFile } from "./utils/download";
-import { convertBlobToPng } from "./utils/image";
-import { useIsMobile } from "./hooks/useIsMobile";
-import { ImageIcon } from "./icons/ImageIcon";
-import { PdfIcon } from "./icons/PdfIcon";
-import { CadIcon } from "./icons/CadIcon";
+import type { ViewerFile, FileViewerProps } from "./types/file.js";
+import { resolveFileType as resolveFileTypeByName, getEditorLanguage, getFileType } from "./utils/fileType.js";
+import { saveBlobAsFile } from "./utils/download.js";
+import { convertBlobToPng } from "./utils/image.js";
+import { useIsMobile } from "./hooks/useIsMobile.js";
+import { ImageIcon } from "./icons/ImageIcon.js";
+import { PdfIcon } from "./icons/PdfIcon.js";
+import { CadIcon } from "./icons/CadIcon.js";
 
 // PDF.js 자산 로컬 호스팅 기본 경로. 소비 프로젝트가 scripts/setup-pdfjs.mjs 로 정적 폴더에 채운다.
 // CDN 고정 버전을 쓰면 pdfjs-dist 업그레이드 시 API/Worker 버전이 어긋나 PDF 로드가 실패한다.

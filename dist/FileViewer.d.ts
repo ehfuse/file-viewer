@@ -8,6 +8,6 @@
  * @author KIM YOUNG JIN (ehfuse@gmail.com)
  */
 import React from "react";
-import type { FileViewerProps } from "./types/file";
+import type { FileViewerProps } from "./types/file.js";
 export declare const FileViewer: React.FC<FileViewerProps>;
 export default FileViewer;
